@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a capability or change to claudebox.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        claudebox is a single-user tool first. New features land if they're useful to me on my own machines or have an obvious low-cost extension that helps others. Frame the problem before the solution.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that claudebox makes hard or impossible right now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Concrete description of how you'd want this to work. Commands, flags, file formats — whatever applies.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What workarounds did you try? What other shapes did you consider?
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope of interest
+      description: Helps me prioritize.
+      options:
+        - "just-me — I'd use it, not pitching it as broadly useful"
+        - "would-like-to-share — I think other claudebox users would want this"
+        - "commercial-fit — this would unblock claudebox for a team / org context"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Constraints, related issues, links.

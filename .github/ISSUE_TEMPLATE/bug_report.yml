@@ -1,0 +1,78 @@
+name: Bug report
+description: Something in claudebox doesn't work the way it should.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing. Concrete repros beat vague descriptions every time — the more I can run on my own machine, the faster this gets fixed.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One or two sentences. What broke?
+      placeholder: "claudebox local hangs when scanning hosts.conf if one host is unreachable"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you think would happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What did happen? Paste exact error messages / stuck output.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Numbered, copy-pasteable. Include the exact `claudebox` invocation.
+      placeholder: |
+        1. `git clone ... && cd claudebox`
+        2. `claudebox local`
+        3. Pick option 2
+        4. Observe hang
+    validations:
+      required: true
+  - type: input
+    id: host_os
+    attributes:
+      label: Host OS
+      placeholder: "CachyOS Linux 6.10.x / macOS 14.4 / Ubuntu 24.04"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Container engine + version
+      description: Output of `docker --version` or `podman --version`.
+      placeholder: "podman 5.1.0"
+    validations:
+      required: true
+  - type: input
+    id: claudebox_version
+    attributes:
+      label: claudebox commit
+      description: Output of `git -C <claudebox-dir> rev-parse --short HEAD`.
+      placeholder: "ed82753"
+    validations:
+      required: true
+  - type: input
+    id: claude_version
+    attributes:
+      label: Claude Code version inside container
+      description: Output of `claudebox -- --version` or `claude --version` inside an instance.
+      placeholder: "1.0.x"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / output
+      description: Paste relevant output. Wrap long blocks in triple-backtick fences.
+      render: shell
