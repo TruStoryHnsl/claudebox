@@ -1,0 +1,38 @@
+# OS / sync artifacts
+.DS_Store
+._*
+*.sync-conflict-*
+
+# Editor / env
+.env
+.env.local
+.vscode/
+.idea/
+*.swp
+*~
+
+# AI / workflow files (kept locally, not tracked)
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+agents.md
+PLAN.md
+DEVLOG.md
+scratchpad.md
+notes.md
+TODO.md
+instructions_inbox.md
+fb2p.md
+.bugfix-ledger.md
+.bugfix-analysis.md
+.claude/
+.orrch/
+.orrtemp
+.playwright-mcp/
+mempalace.yaml
+.mempalace-aliases
+entities.json
+
+# Container runtime state
+data/
+volumes/

@@ -1,0 +1,30 @@
+{
+  "name": "claudebox",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/node/projects,type=bind",
+  "workspaceFolder": "/home/node/projects",
+
+  "mounts": [
+    "source=${localEnv:HOME}/.claude,target=/home/node/.claude,type=bind",
+    "source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind,readonly",
+    "source=${localEnv:HOME}/.gitconfig,target=/home/node/.gitconfig,type=bind,readonly"
+  ],
+
+  "remoteUser": "node",
+
+  "postCreateCommand": "claude --version && echo 'claudebox ready'",
+
+  "runArgs": [
+    "--cap-drop=ALL",
+    "--cap-add=CHOWN",
+    "--cap-add=DAC_OVERRIDE",
+    "--cap-add=FOWNER",
+    "--cap-add=SETGID",
+    "--cap-add=SETUID",
+    "--security-opt=no-new-privileges:true"
+  ]
+}

@@ -1,0 +1,43 @@
+# Docker Compose for claudebox
+#
+# Alternative to the claudebox script:
+#   docker compose run --rm claudebox
+#
+name: claudebox
+
+services:
+  claudebox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: claudebox
+    stdin_open: true
+    tty: true
+    working_dir: /home/node/projects
+    user: node
+    command: ["claude", "--dangerously-skip-permissions"]
+
+    volumes:
+      - .:/home/node/projects
+      - ${HOME}/.claude:/home/node/.claude
+      - ${HOME}/.ssh:/home/node/.ssh:ro
+      - ${HOME}/.gitconfig:/home/node/.gitconfig:ro
+
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - sandbox
+
+networks:
+  sandbox:
+    driver: bridge
+
