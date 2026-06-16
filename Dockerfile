@@ -1,6 +1,6 @@
 # Claude Code Dev Container
 # Provides an isolated sandbox for Claude Code development
-FROM node:22-bookworm
+FROM node:26-bookworm
 
 # Avoid prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
